@@ -221,3 +221,56 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ─── JH KubeAgents: repository-wide rules ─────────────────────────────────────
+# Secrets and environment files. Commit only *.example templates.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+.npmrc
+.aws/
+credentials
+
+# Terraform: state, plans, local caches and variable files that may hold secrets.
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Kubernetes and Helm: local cluster access and rendered output.
+kubeconfig
+*.kubeconfig
+.kube/
+charts/*.tgz
+
+# Node and frontend build output.
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.local
+npm-debug.log*
+
+# OS and editor files.
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

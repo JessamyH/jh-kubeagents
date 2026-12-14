@@ -1,0 +1,23 @@
+# Tasks: frontend-demo
+
+- [x] 1. Scaffold the project (Vite, React, strict TypeScript, Tailwind theme tokens, Vitest, ESLint) _R1, R12_
+- [x] 2. Define the models in `src/types/` and the `DataAdapter` interface _R10.1, R10.2_
+- [x] 3. Domain rules and step lists (`infraRules`, create and destroy steps) _R9_
+- [x] 4. Demo adapter
+  - [x] 4.1 Seed data derived from runs and sessions _R10.3_
+  - [x] 4.2 Cost, by-agent, by-model, daily and metrics builders _R6, R8, R10.3_
+  - [x] 4.3 State machine: create, destroy, run agents, lock, auto-destroy _R9_
+- [x] 5. Live adapter stub _R10.4_
+- [x] 6. Adapter context, mode switch, `useAdapterQuery`, `useAction` _R10.5_
+- [x] 7. Layout shell: sidebar, ghost logo, nav, demo badge, responsive stacking _R1, R2_
+- [x] 8. Shared UI components (Card, KpiCard, StatusBadge, ProgressBar, ActionButton, ActionBar, DataState) _R11_
+- [x] 9. Pages
+  - [x] 9.1 Overview _R3_
+  - [x] 9.2 Agents _R4_
+  - [x] 9.3 Run History _R5_
+  - [x] 9.4 Usage and Cost _R6_
+  - [x] 9.5 Infrastructure _R7_
+  - [x] 9.6 Observability _R8_
+- [x] 10. Tests: adapter state machine, cost totals, live stub, one render test per page _R12.1_
+- [x] 11. `frontend/README.md` _R12.3_
+- [x] 12. Verify `npm run build`, `npm run test`, `npm run lint` and the boundary check (no changes outside `frontend/`) _R12.2_
