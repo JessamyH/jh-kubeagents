@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+/* JH KubeAgents theme tokens.
+   Two themes share every component and layout: Light (the base, below) and Dark
+   (html[data-theme='dark'], further down), which overrides the same variables.
+   Components only use the generated token classes (bg-card, text-muted, border-line, ...)
+   and the surface utilities at the end of this file. Hex values appear only here.
+   Layers step up clearly in both themes:
+   canvas < inset (wells inside cards) < card < control (buttons) < nav-active (hover, selection). */
+@theme static {
+  --color-canvas: #f4f0fd;
+  --color-sidebar: rgb(255 255 255 / 0.72);
+  --color-card: #fdfcff;
+  --color-inset: #f5f1fd;
+  /* Secondary buttons. */
+  --color-control: #ffffff;
+  --color-line: #e3daf7;
+  --color-nav-active: #ece5fd;
+  /* Deep indigo typography. */
+  --color-fg: #1f1a4a;
+  --color-muted: #554d80;
+  --color-accent: #8b5cf6;
+  --color-accent-soft: #6d28d9;
+  /* Outline for accent pills (Demo badge, Running status). */
+  --color-accent-edge: rgb(109 40 217 / 0.35);
+  /* Outline for a highlighted card (e.g. Actual AWS bill). */
+  --color-accent-ring: rgb(139 92 246 / 0.55);
+  --color-primary: #7c3aed;
+  --color-primary-fg: #ffffff;
+  /* Disabled buttons, all variants. */
+  --color-disabled: #ece7f8;
+  --color-disabled-fg: #6e6591;
+  --color-success: #166534;
+  --color-warning: #b45309;
+  --color-danger: #c62828;
+  /* Cost series, the same in both themes: brand violet for model cost, soft pumpkin for infrastructure.
+     Used by the cost charts, legends, KPI icon chips (tinted at 15%) and cost breakdown bars. */
+  --color-model: #8b5cf6;
+  --color-infra: #f2a365;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Spacing (shared) and Light surface effects. */
+:root {
+  /* 20px card padding, 16px under a card heading. Grid gaps are 16px (gap-4) everywhere. */
+  --space-card: 1.25rem;
+  --space-card-head: 1rem;
+  --space-tile: 1.25rem;
+  --space-tile-gap: 0.375rem;
+
+  /* Primary actions, selected items, progress fills. Both primary gradient ends keep white text above 5:1. */
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(76 29 149 / 0.14), 0 6px 14px -8px rgb(124 58 237 / 0.35);
+  --gradient-selected: linear-gradient(90deg, rgb(139 92 246 / 0.15) 0%, rgb(139 92 246 / 0.05) 100%);
+  --gradient-bar: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%);
+
+  /* Large surfaces: off-white lavender with two soft washes. */
+  --gradient-canvas:
+    radial-gradient(55% 45% at 0% 0%, rgb(196 181 253 / 0.35) 0%, transparent 70%),
+    radial-gradient(50% 50% at 100% 10%, rgb(221 214 254 / 0.5) 0%, transparent 70%),
+    linear-gradient(180deg, #f8f5fe 0%, #f2edfc 100%);
+  --gradient-sidebar: radial-gradient(130% 35% at 0% 0%, rgb(196 181 253 / 0.24) 0%, transparent 70%);
+  --gradient-card: linear-gradient(180deg, #ffffff 0%, rgb(255 255 255 / 0) 60%);
+  --shadow-elevated: 0 1px 2px rgb(76 29 149 / 0.05), 0 10px 28px -16px rgb(76 29 149 / 0.2);
+
+  /* Soft wave band behind the page header. */
+  --wave-back: rgb(196 181 253 / 0.34);
+  --wave-front: rgb(167 139 250 / 0.18);
+
+  /* The ghost logo: a top-to-bottom lavender-to-violet gradient with two small white eyes. */
+  --ghost-top: #c4a5ff;
+  --ghost-bottom: #8b5cf6;
+  --ghost-eye: #ffffff;
+
+  /* Header scene: haunted house, ghost, moon, pumpkin. Warm windows, pale moon. */
+  --scene-hill: #e4dafc;
+  --scene-moon: #fdf1c7;
+  --scene-moon-halo: rgb(253 230 138 / 0.45);
+  --scene-house: #b9a6f4;
+  --scene-roof: #9a83ea;
+  --scene-window: #f6b54c;
+  --scene-window-glow: rgb(246 181 76 / 0.22);
+  --scene-ghost: #ffffff;
+  --scene-ghost-edge: #d6c9fa;
+  --scene-ghost-eye: #3b2a7a;
+  --scene-pumpkin: #f59e0b;
+  --scene-pumpkin-line: #c96c0a;
+  --scene-stem: #6b8a4e;
+  --scene-bat: #9a83ea;
+
+  --tracking-heading: -0.015em;
+}
+
+/* Dark: rich indigo and violet, never near-black. Soft lavender text, restrained gradients.
+   Sidebar (frosted, deepest) < canvas < card, each a clear step apart. */
+html[data-theme='dark'] {
+  --color-canvas: #1d1939;
+  --color-sidebar: rgb(22 18 46 / 0.82);
+  --color-card: #2a2450;
+  --color-inset: #221d45;
+  --color-control: #352d65;
+  --color-line: #423a74;
+  --color-nav-active: #3c3473;
+  --color-fg: #efebfc;
+  --color-muted: #c1b9e2;
+  --color-accent: #b3a1f2;
+  --color-accent-soft: #d9d0fb;
+  --color-accent-edge: rgb(179 161 242 / 0.5);
+  --color-accent-ring: rgb(179 161 242 / 0.6);
+  --color-primary: #7442e0;
+  --color-primary-fg: #ffffff;
+  --color-disabled: #302a5c;
+  --color-disabled-fg: #a9a1cf;
+  --color-success: #6ee7a5;
+  --color-warning: #fcd34d;
+  --color-danger: #ff9e9e;
+  --color-model: #8b5cf6;
+  --color-infra: #f2a365;
+
+  --gradient-primary: linear-gradient(135deg, #7442e0 0%, #6233c9 100%);
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(10 6 32 / 0.4), 0 6px 16px -8px rgb(116 66 224 / 0.45);
+  --gradient-selected: linear-gradient(90deg, rgb(179 161 242 / 0.24) 0%, rgb(179 161 242 / 0.08) 100%);
+  --gradient-bar: linear-gradient(90deg, #7442e0 0%, #b3a1f2 100%);
+
+  /* Indigo base, a violet wash top-left and faint moonlight top-right. */
+  --gradient-canvas:
+    radial-gradient(60% 50% at 0% 0%, rgb(124 92 230 / 0.2) 0%, transparent 70%),
+    radial-gradient(45% 40% at 92% 0%, rgb(226 220 255 / 0.07) 0%, transparent 70%),
+    radial-gradient(55% 55% at 100% 20%, rgb(99 102 241 / 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #211c45 0%, #1b1736 100%);
+  --gradient-sidebar: radial-gradient(130% 35% at 0% 0%, rgb(179 161 242 / 0.12) 0%, transparent 70%);
+  --gradient-card: linear-gradient(180deg, rgb(255 255 255 / 0.045) 0%, rgb(255 255 255 / 0) 55%);
+  --shadow-elevated:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(10 6 32 / 0.35), 0 16px 36px -20px rgb(10 6 32 / 0.75);
+
+  --wave-back: rgb(124 92 230 / 0.2);
+  --wave-front: rgb(99 102 241 / 0.14);
+
+  --ghost-top: #ddd0ff;
+  --ghost-bottom: #a78bfa;
+  --ghost-eye: #ffffff;
+
+  --scene-hill: #332a68;
+  --scene-moon: #efe9ff;
+  --scene-moon-halo: rgb(226 220 255 / 0.22);
+  --scene-house: #4d4192;
+  --scene-roof: #3e347c;
+  --scene-window: #fbbf5a;
+  --scene-window-glow: rgb(251 191 90 / 0.28);
+  --scene-ghost: #ece6ff;
+  --scene-ghost-edge: #ece6ff;
+  --scene-ghost-eye: #2a2154;
+  --scene-pumpkin: #f0973c;
+  --scene-pumpkin-line: #b8611c;
+  --scene-stem: #7d9a63;
+  --scene-bat: #6356ad;
+}
+
+/* ── Surface utilities ───────────────────────────────────────────────────────── */
+
+/* Primary button: violet gradient and a soft shadow. Disabled buttons use bg-disabled instead. */
+@utility surface-primary {
+  background-image: var(--gradient-primary);
+  box-shadow: var(--shadow-primary);
+  &:hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* Selected item (segmented control, filter chip, table row): a violet wash. Does not set a shadow. */
+@utility surface-selected {
+  background-image: var(--gradient-selected);
+}
+
+/* Selected sidebar link: violet wash plus an accent bar on the left edge. */
+@utility nav-selected {
+  background-image: var(--gradient-selected);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+/* Lift for cards and raised controls. */
+@utility surface-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Frosted sidebar: the canvas washes show through. */
+@utility surface-sidebar {
+  background-image: var(--gradient-sidebar);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+/* Card surface: a soft top sheen. */
+@utility surface-card {
+  background-image: var(--gradient-card);
+}
+
+/* Accent progress fill: same violet ramp as primary actions. */
+@utility bar-accent {
+  background-image: var(--gradient-bar);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-canvas);
+    background-image: var(--gradient-canvas);
+    background-attachment: fixed;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    letter-spacing: var(--tracking-heading);
+  }
+  /* Visible in both themes: deep violet on light surfaces, pale lavender on dark ones. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+}
