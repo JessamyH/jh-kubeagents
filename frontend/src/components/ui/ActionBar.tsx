@@ -28,13 +28,19 @@ interface ActionBarProps {
   label?: string
   /** Where the buttons sit on wide screens. */
   align?: 'start' | 'end'
+  /**
+   * One short summary line shown under the buttons. When set, it replaces the visible
+   * per-button hints; each reason is then only a tooltip (and screen-reader description).
+   */
+  status?: string
 }
 
 /**
  * A row of buttons. An unavailable button uses `aria-disabled` so it stays focusable,
- * and its reason is shown both as a tooltip and as visible helper text.
+ * and its reason is shown as a tooltip plus either visible helper text or, when a
+ * `status` line is given, a visually hidden description.
  */
-export function ActionBar({ actions, error, label = 'Cluster actions', align = 'end' }: ActionBarProps) {
+export function ActionBar({ actions, error, label = 'Cluster actions', align = 'end', status }: ActionBarProps) {
   const blocked = actions.filter((action) => !action.availability.allowed)
   return (
     <div className={`flex flex-col gap-2 ${align === 'end' ? 'sm:items-end' : ''}`}>
@@ -60,8 +66,11 @@ export function ActionBar({ actions, error, label = 'Cluster actions', align = '
           )
         })}
       </div>
+      {status !== undefined && (
+        <p className={`text-xs text-muted ${align === 'end' ? 'sm:text-right' : ''}`}>{status}</p>
+      )}
       {blocked.length > 0 && (
-        <ul className={`space-y-0.5 text-xs text-muted ${align === 'end' ? 'sm:text-right' : ''}`}>
+        <ul className={status !== undefined ? 'sr-only' : `space-y-0.5 text-xs text-muted ${align === 'end' ? 'sm:text-right' : ''}`}>
           {blocked.map((action) => (
             <li key={action.key} id={hintId(action.key)}>
               {action.label}: {action.availability.reason}

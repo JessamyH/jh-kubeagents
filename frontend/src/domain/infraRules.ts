@@ -35,6 +35,28 @@ export function countActiveRuns(runs: readonly Run[]): number {
   return runs.filter((run) => ACTIVE_RUN_STATUSES.includes(run.status)).length
 }
 
+/**
+ * One short line that explains why cluster buttons are unavailable, shown under the
+ * buttons instead of one hint per button. Undefined when nothing needs explaining.
+ */
+export function clusterActionsStatus(infra: InfraState, runs: readonly Run[]): string | undefined {
+  switch (infra.status) {
+    case 'Creating':
+      return 'Cluster is being created · operation lock held'
+    case 'Destroying':
+      return 'Cluster is being destroyed · operation lock held'
+    case 'Stopped':
+      return 'Cluster is stopped · create it to run agents'
+    case 'Error':
+      return 'Cluster is in an error state · check the teardown'
+    case 'Ready': {
+      const active = countActiveRuns(runs)
+      if (active > 0) return `${active} ${active === 1 ? 'run' : 'runs'} active · destroy unlocks when finished`
+      return 'Cluster is running'
+    }
+  }
+}
+
 export function canDestroyCluster(infra: InfraState, runs: readonly Run[]): ActionAvailability {
   const busy = transitionReason(infra)
   if (busy) return no(busy)
