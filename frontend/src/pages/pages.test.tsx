@@ -15,8 +15,8 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-theme')
 })
 
-function renderAt(path: string, mode: AdapterMode = 'demo'): DemoAdapter {
-  const demo = new DemoAdapter({ stepMs: 10, runDurationsMs: [20, 30, 40] })
+function renderAt(path: string, mode: AdapterMode = 'demo', stepMs = 10): DemoAdapter {
+  const demo = new DemoAdapter({ stepMs, runDurationsMs: [20, 30, 40] })
   adapter = demo
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -104,7 +104,7 @@ describe('page render tests', () => {
     expect(screen.getByRole('heading', { name: 'Runtime stack' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Session history' })).toBeTruthy()
     expect(screen.getByText('Create progress')).toBeTruthy()
-    expect(screen.getByText('Destroy progress')).toBeTruthy()
+    expect(screen.queryByText('Destroy progress')).toBeNull()
     expect(screen.getByText('Armed · 4 h limit')).toBeTruthy()
 
     const create = screen.getByRole('button', { name: 'Create cluster' })
@@ -134,6 +134,26 @@ describe('page render tests', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Destroy cluster' }))
     expect(await screen.findByText('Stopped', { selector: 'span' })).toBeTruthy()
     expect(await screen.findByText('ses-015')).toBeTruthy()
+  })
+
+  it('Infrastructure shows one status line for disabled buttons and keeps per-button reasons as tooltips', async () => {
+    renderAt('/infrastructure', 'demo', 5_000)
+    await screen.findByRole('heading', { level: 1, name: 'Infrastructure' })
+    expect(screen.getByText('Cluster is stopped · create it to run agents')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create cluster' }))
+    expect(await screen.findByText('Cluster is being created · operation lock held')).toBeTruthy()
+
+    for (const name of ['Create cluster', 'Run agents', 'Destroy cluster']) {
+      const button = screen.getByRole('button', { name })
+      expect(button.getAttribute('aria-disabled')).toBe('true')
+      expect(button.getAttribute('title')).toMatch(/being created/)
+      // The reason is still announced, but its text is visually hidden.
+      const hint = document.getElementById(button.getAttribute('aria-describedby') ?? '')
+      expect(hint?.textContent).toContain(name)
+      expect(hint?.closest('.sr-only')).not.toBeNull()
+    }
+    expect(screen.getAllByText(/operation lock held/)).toHaveLength(1)
   })
 
   it('Observability shows the stopped banner, three groups with Prometheus names and the node chart', async () => {

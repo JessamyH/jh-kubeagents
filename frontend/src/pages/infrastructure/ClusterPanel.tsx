@@ -1,6 +1,7 @@
 import { ActionBar } from '../../components/ui/ActionBar'
 import { Card } from '../../components/ui/Card'
 import { ClusterDot } from '../../components/ui/StatusBadges'
+import { clusterActionsStatus } from '../../domain/infraRules'
 import { CLUSTER_NAME, CLUSTER_REGION, CREATE_STEPS, DESTROY_STEPS, AUTO_DESTROY_LIMIT_HOURS } from '../../domain/steps'
 import { useClusterActions } from '../../hooks/useClusterActions'
 import { useNow } from '../../hooks/useNow'
@@ -78,6 +79,7 @@ export function ClusterPanel({ infra, runs }: { infra: InfraState; runs: Run[] }
         <ActionBar
           align="start"
           error={actions.error}
+          status={clusterActionsStatus(infra, runs)}
           actions={[
             { key: 'create', label: 'Create cluster', variant: 'primary', availability: actions.availability.create, onClick: actions.createCluster },
             { key: 'run', label: 'Run agents', variant: 'secondary', availability: actions.availability.run, onClick: actions.runAgents },
@@ -86,9 +88,13 @@ export function ClusterPanel({ infra, runs }: { infra: InfraState; runs: Run[] }
         />
       </div>
 
-      <div className="mt-5 grid gap-6 rounded-xl border border-line bg-inset p-(--space-card) md:grid-cols-2">
-        <StepList title="Create progress" steps={CREATE_STEPS} stateOf={(index) => createStepState(infra, index)} />
-        <StepList title="Destroy progress" steps={DESTROY_STEPS} stateOf={(index) => destroyStepState(infra, index)} />
+      {/* Only the relevant list: Destroy progress while Destroying, Create progress otherwise. */}
+      <div className="mt-5 rounded-xl border border-line bg-inset p-(--space-card)">
+        {infra.status === 'Destroying' ? (
+          <StepList title="Destroy progress" steps={DESTROY_STEPS} stateOf={(index) => destroyStepState(infra, index)} />
+        ) : (
+          <StepList title="Create progress" steps={CREATE_STEPS} stateOf={(index) => createStepState(infra, index)} />
+        )}
       </div>
 
       <dl className="mt-5 grid gap-3 sm:grid-cols-3">
