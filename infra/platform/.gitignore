@@ -1,0 +1,6 @@
+# Holds the state bucket name. Commit backend.hcl.example instead.
+backend.hcl
+
+# Plan output. The root .gitignore already covers *.tfvars, *.tfstate and .terraform/.
+*.tfplan
+tfplan
