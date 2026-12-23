@@ -21,6 +21,26 @@ variable "github_repository" {
   }
 }
 
+variable "github_owner_id" {
+  description = "Numeric GitHub ID of the repository owner. Part of the OIDC sub claim. Find it with: curl -s https://api.github.com/repos/OWNER/REPO (owner.id)."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_owner_id))
+    error_message = "The owner ID is a number, for example 173381663."
+  }
+}
+
+variable "github_repository_id" {
+  description = "Numeric GitHub ID of the repository. Part of the OIDC sub claim. Find it with: curl -s https://api.github.com/repos/OWNER/REPO (id)."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_repository_id))
+    error_message = "The repository ID is a number, for example 1480032335."
+  }
+}
+
 variable "state_bucket_name" {
   description = "Name of the existing S3 bucket that holds Terraform state. Set it in terraform.tfvars (not committed)."
   type        = string

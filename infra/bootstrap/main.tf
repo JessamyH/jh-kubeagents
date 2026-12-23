@@ -16,9 +16,18 @@ locals {
     frontend_deploy = "jh-kubeagents-frontend-deploy"
   }
 
+  github_owner = split("/", var.github_repository)[0]
+  github_name  = split("/", var.github_repository)[1]
+
+  # GitHub puts the owner ID and repository ID into the OIDC `sub` claim:
+  #   repo:<owner>@<owner id>/<repo>@<repo id>:<context>
+  # Matching the IDs as well as the names means a deleted and re-created
+  # repository, or a transferred one, cannot reuse the trust.
+  sub_repo = "repo:${local.github_owner}@${var.github_owner_id}/${local.github_name}@${var.github_repository_id}"
+
   # Subject claims GitHub puts in the OIDC token. Anything else is refused.
-  sub_pull_request = "repo:${var.github_repository}:pull_request"
-  sub_main_branch  = "repo:${var.github_repository}:ref:refs/heads/main"
+  sub_pull_request = "${local.sub_repo}:pull_request"
+  sub_main_branch  = "${local.sub_repo}:ref:refs/heads/main"
 
   state_bucket_arn = "arn:aws:s3:::${var.state_bucket_name}"
 

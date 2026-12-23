@@ -14,8 +14,10 @@ All resources are tagged `project = jh-kubeagents`.
 
 Trust is set by the OIDC `sub` claim, which must match exactly:
 
-- plan: `repo:JessamyH/jh-kubeagents:pull_request`
-- apply and frontend-deploy: `repo:JessamyH/jh-kubeagents:ref:refs/heads/main`
+- plan: `repo:<owner>@<owner id>/<repo>@<repo id>:pull_request`
+- apply and frontend-deploy: `repo:<owner>@<owner id>/<repo>@<repo id>:ref:refs/heads/main`
+
+GitHub puts the numeric owner ID and repository ID into the `sub` claim, so the trust policies match them too. The IDs are the variables `github_owner_id` and `github_repository_id`. Get them with `curl -s https://api.github.com/repos/JessamyH/jh-kubeagents` (`id` and `owner.id`). A deleted and re-created repository gets a new ID and cannot reuse this trust.
 
 The `aud` claim must be `sts.amazonaws.com`. No other repository, branch or tag can assume these roles. If a workflow uses a GitHub `environment:`, the `sub` claim changes and these trust policies must be updated to match.
 
@@ -37,7 +39,7 @@ The `aud` claim must be `sts.amazonaws.com`. No other repository, branch or tag 
 |---|---|
 | `versions.tf` | Terraform and provider versions, S3 backend with `use_lockfile = true` |
 | `providers.tf` | AWS provider with the `project` default tag |
-| `variables.tf` | Inputs. `state_bucket_name` has no default. |
+| `variables.tf` | Inputs. `state_bucket_name`, `github_owner_id` and `github_repository_id` have no default. |
 | `main.tf` | Account lookup, OIDC provider lookup, trust policies |
 | `iam_plan.tf`, `iam_apply.tf`, `iam_frontend_deploy.tf` | One role and policy each |
 | `outputs.tf` | Role ARNs for the GitHub Actions workflows |
@@ -57,7 +59,7 @@ cd infra/bootstrap
 
 cp backend.hcl.example backend.hcl
 cp terraform.tfvars.example terraform.tfvars
-# Edit both: set the name of your existing state bucket.
+# Edit both: set the name of your existing state bucket, and the GitHub owner and repository IDs.
 
 terraform init -backend-config=backend.hcl
 terraform fmt -check
