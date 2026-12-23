@@ -81,6 +81,20 @@ No environment variables or credentials are needed. To try the simulation, open 
 
 More detail on the code structure and the adapters is in [`frontend/README.md`](frontend/README.md).
 
+## Deploy
+
+A push to `main` that changes `frontend/**` runs `.github/workflows/frontend-deploy.yml`: lint, test and build, then upload to S3 and invalidate CloudFront. It can also be started by hand from the Actions tab. The deploy signs in to AWS with OIDC, so no AWS keys are stored in GitHub.
+
+Set these three **repository variables** (Settings > Secrets and variables > Actions > Variables). They are variables, not secrets.
+
+| Variable | Value |
+|---|---|
+| `AWS_FRONTEND_DEPLOY_ROLE_ARN` | ARN of the `jh-kubeagents-frontend-deploy` role (`terraform output` in `infra/bootstrap`) |
+| `FRONTEND_BUCKET` | Name of the frontend bucket (`terraform output` in `infra/platform`) |
+| `CLOUDFRONT_DISTRIBUTION_ID` | CloudFront distribution ID (`terraform output` in `infra/platform`) |
+
+The deploy job fails early with a clear message if one of them is missing.
+
 ## Roadmap
 
 - [x] **Frontend preview:** all six pages, Demo Mode simulation, Light and Dark themes *(this release)*
