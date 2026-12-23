@@ -8,4 +8,4 @@ Frontend Demo Mode merged, schema written.
 
 ## 2026-12-23 · Phase 0 · Session 2
 
-infra/bootstrap applied: GitHub OIDC roles for plan, apply and frontend deploy.
+infra/bootstrap and infra/platform applied; frontend CI live at kubeagents.jessamyh.com. Fixed an OIDC sub mismatch (GitHub sent ID-qualified subjects), found via CloudTrail.
