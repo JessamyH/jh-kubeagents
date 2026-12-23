@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (ignored by git) and fill in.
+
+# Name of the existing S3 bucket that holds Terraform state.
+state_bucket_name = "your-existing-state-bucket"
+
+# Optional overrides. Defaults are shown.
+# aws_region        = "ap-southeast-2"
+# github_repository = "JessamyH/jh-kubeagents"
