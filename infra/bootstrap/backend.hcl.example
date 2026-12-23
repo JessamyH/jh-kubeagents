@@ -1,0 +1,5 @@
+# Copy to backend.hcl (ignored by git) and fill in.
+# Use with: terraform init -backend-config=backend.hcl
+# The key, region and locking are fixed in versions.tf.
+
+bucket = "your-existing-state-bucket"
